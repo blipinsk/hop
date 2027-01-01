@@ -6,6 +6,6 @@ layout: null
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="style.css?v={{ site.time | date: '%Y%m%d-%H%M' }}-{{ site.github.build_revision | slice: 0, 7 }}"></head><body>
-<a id="app" hidden>Open in the Gmail app</a><a id="web" hidden>Open in browser</a><p id="err" hidden>This link is incomplete.</p>
+<a id="app" hidden>Open in the Gmail app</a><a id="web" hidden>Open in browser</a><div id="err" hidden><h1>This link does not work</h1><p id="why"></p><p>What the link contained:</p><ul id="got"></ul><button id="close" type="button">Close</button></div>
 <p id="ver"></p>
 <script src="app.js?v={{ site.time | date: '%Y%m%d-%H%M' }}-{{ site.github.build_revision | slice: 0, 7 }}"></script></body></html>
