@@ -9,5 +9,6 @@ Static page that turns an https link into an app deep link. Useful where custom 
 - Everything after `#` stays in the browser. It is not part of the HTTP request.
 - No analytics, cookies, storage or external resources.
 - Only apps listed in `APPS` (`app.js`) can be opened, each with its own parameter check. Never an arbitrary target from the URL.
+- The page shows the version of the running script: build time (UTC) and commit. Scripts and styles carry it in their URLs. The HTML itself can be cached for a few minutes after a deploy, and then the page shows the old version.
 
 The Gmail scheme is not documented by Google and may stop working.

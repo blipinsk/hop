@@ -10,6 +10,9 @@ const APPS={
   }
 };
 const $=i=>document.getElementById(i);
+// Version of the script that is really running: read from its own URL, stamped by the Pages build (UTC time and commit).
+const ver=new URL(document.currentScript.src).searchParams.get('v');
+$('ver').textContent='Version '+(ver||'dev');
 let sent=false; // true once the app link was launched on iOS
 function go(){
   let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
