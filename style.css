@@ -13,6 +13,8 @@ h1{font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.01em;text-wra
 .acts{display:grid;gap:4px;height:118px;align-content:start;margin-top:18px}
 a{display:grid;place-items:center;text-decoration:none;font-size:17px;font-weight:600;min-height:54px;border-radius:14px;padding:8px 16px;text-align:center}
 #app{background:var(--ink);color:var(--bg)}#web{color:var(--ink);font-weight:500}
+/* web is the only choice off iOS, so it gets the main button look */
+#app[hidden]+#web{background:var(--ink);color:var(--bg);font-weight:600}
 a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #ver{font-size:13px;opacity:.75;text-align:center;padding-top:8px;min-height:28px}
 /* opening -> fallback */

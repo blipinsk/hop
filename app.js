@@ -14,6 +14,8 @@ const $=i=>document.getElementById(i);
 // Version of the script that is really running: read from its own URL, stamped by the Pages build (UTC time and commit).
 const ver=new URL(document.currentScript.src).searchParams.get('v');
 $('ver').textContent='Version '+(ver||'dev');
+// App links work only on iOS. Elsewhere the page goes straight to the web and never offers the app.
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
 let sent=false; // true once the app link was launched on iOS
 // What the link contained, for the error view. The value comes from the URL, so it is shown only as
 // short quoted text with unusual characters (spaces too) replaced: a link must not be able to put a message on this page.
@@ -35,11 +37,12 @@ function go(){
   const [key,...vals]=h.split('/'),t=Object.hasOwn(APPS,key)?APPS[key]:null;
   const m=t&&vals.length===t.parts.length&&t.parts.every(([,re],i)=>re.test(vals[i]))?vals:null;
   sent=false;
-  $('app').hidden=$('web').hidden=!m;$('err').hidden=!!m;
+  $('app').hidden=!m||!ios;$('web').hidden=!m;$('err').hidden=!!m;
   if(!m)return explain(key,vals,t);
   const l=t.links(m);
-  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
-  $('app').textContent='Open in the '+t.name+' app';$('app').href=l.app;$('web').href=l.web;
+  $('soon').textContent=ios?'Opening the app':'Opening '+t.name+' in the browser';
+  if(ios){$('app').textContent='Open in the '+t.name+' app';$('app').href=l.app}
+  $('web').href=l.web;
   sent=ios;
   location.replace(ios?l.app:l.web);
 }
