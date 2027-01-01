@@ -5,6 +5,7 @@ Static page that turns an https link into an app deep link. Useful where custom 
     https://<user>.github.io/<repo>/#gmail/<thread id, hex>/<account>
 
 - iOS: opens the conversation in the Gmail app. Elsewhere: opens Gmail on the web.
+- On iOS the tab closes itself after the app opens, if the browser allows it.
 - Everything after `#` stays in the browser. It is not part of the HTTP request.
 - No analytics, cookies, storage or external resources.
 - Only apps listed in `APPS` (`app.js`) can be opened, each with its own parameter check. Never an arbitrary target from the URL.
