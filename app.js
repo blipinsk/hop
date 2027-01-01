@@ -1,8 +1,8 @@
 'use strict';
-// Adres: #<aplikacja>/<parametry>. Część po # nie trafia na serwer.
-// Nowa aplikacja = nowy wpis na tej liście, z własną walidacją. Nigdy scheme prosto z URL-a.
+// Address: #<app>/<parameters>. The part after # is never sent to the server.
+// New app = new entry in this list, with its own validation. Never a scheme taken from the URL.
 const APPS={
-  gmail:{ // #gmail/<id wątku szesnastkowo>/<skrzynka>
+  gmail:{ // #gmail/<thread id, hex>/<account>
     name:'Gmail',re:/^([0-9a-f]{12,16})\/([\w.+-]+@[\w.-]+)$/i,
     links:([,id,box])=>{const acc=encodeURIComponent(box);return{
       app:'googlegmail://conversation/?conversationID=thread-f:'+BigInt('0x'+id)+'&account='+acc,
@@ -17,7 +17,7 @@ function go(){
   if(!m)return;
   const l=t.links(m);
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;
-  $('app').textContent='Otwórz w aplikacji '+t.name;$('app').href=l.app;$('web').href=l.web;
+  $('app').textContent='Open in the '+t.name+' app';$('app').href=l.app;$('web').href=l.web;
   location.replace(ios?l.app:l.web);
 }
 addEventListener('hashchange',go);go();
