@@ -1,1 +1,12 @@
 # hop
+
+Static page that turns an https link into an app deep link. Useful where custom URL schemes are blocked.
+
+    https://<user>.github.io/<repo>/#gmail/<thread id, hex>/<account>
+
+- iOS: opens the conversation in the Gmail app. Elsewhere: opens Gmail on the web.
+- Everything after `#` stays in the browser. It is not part of the HTTP request.
+- No analytics, cookies, storage or external resources.
+- Only apps listed in `APPS` (`app.js`) can be opened, each with its own parameter check. Never an arbitrary target from the URL.
+
+The Gmail scheme is not documented by Google and may stop working.
