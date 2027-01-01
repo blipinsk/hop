@@ -1,5 +1,35 @@
-:root{color-scheme:light dark}
-body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-content:center;padding:24px;font:17px/1.45 system-ui,sans-serif;text-align:center}
-a#app{display:block;padding:34px 28px;border-radius:18px;background:#c8102e;color:#fff;font-size:26px;font-weight:800;text-decoration:none}
-a#web{display:block;padding:20px;color:inherit}[hidden]{display:none!important}
-#ver{margin:16px 0 0;font-size:13px;opacity:.65}
+/* --wait: how long "Opening the app" stays before the fallback buttons show. CSS only. */
+:root{color-scheme:light dark;--wait:1.6s;--bg:light-dark(#e6e9ed,#1a1e25);--ink:light-dark(#1a1e25,#e6e9ed)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0}
+[hidden]{display:none!important}
+main{font-family:system-ui,sans-serif;overflow:auto;container-type:size;height:100vh;height:100dvh;background:var(--bg);color:var(--ink);text-align:center}
+.in{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto auto;padding:20px 24px 14px;max-width:420px;margin:auto}
+/* Chrome's "open app?" alert sits in the middle: art stays above it, words and buttons below. */
+.art{width:140px;height:calc(50cqh - 150px);justify-self:center;overflow:visible;fill:none;stroke:var(--ink);stroke-width:30}
+.say{display:grid}.say>*{grid-area:1/1}
+h1,h2,p{margin:0}
+h1{font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.acts{display:grid;gap:4px;height:118px;align-content:start;margin-top:18px}
+a{display:grid;place-items:center;text-decoration:none;font-size:17px;font-weight:600;min-height:54px;border-radius:14px;padding:8px 16px;text-align:center}
+#app{background:var(--ink);color:var(--bg)}#web{color:var(--ink);font-weight:500}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#ver{font-size:13px;opacity:.75;text-align:center;padding-top:8px;min-height:28px}
+/* opening -> fallback */
+.late,#app,#web{animation:on 0s var(--wait) both}
+.soon{animation:off 0s var(--wait) both}
+@keyframes on{from{visibility:hidden}to{visibility:visible}}
+@keyframes off{from{visibility:visible}to{visibility:hidden}}
+/* broken link */
+main:has(#err:not([hidden])) :is(.soon,.late){display:none}
+#err p{font-size:17px;line-height:1.4;margin-top:6px}
+main:has(#err:not([hidden])) .acts{height:auto;margin:0}
+@media(prefers-reduced-motion:reduce){.mv{animation:none!important}}
+#err #got{font-size:15px;line-height:1.5;list-style:none;overflow-wrap:anywhere;margin:12px 0 0;padding:10px 14px;border-radius:10px;text-align:left;background:light-dark(#0000000f,#ffffff1f)}
+#close{width:100%;min-height:54px;padding:8px 12px;margin-top:14px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:600 17px system-ui,sans-serif;cursor:pointer}
+#close:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+/* the o lifts while opening and lands when the buttons show */
+.o{animation:up .45s cubic-bezier(.2,.7,.2,1) both,down .5s var(--wait) cubic-bezier(.5,0,.2,1) forwards}
+@keyframes up{from{transform:none}to{transform:translateY(-34px)}}
+@keyframes down{from{transform:translateY(-34px)}to{transform:none}}
+main:has(#err:not([hidden])) .o{animation:none;opacity:.22}
